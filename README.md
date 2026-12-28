@@ -1,0 +1,98 @@
+# Instagram Video Production Harness (IVPH)
+
+**Author:** Houtan Marzi · **License:** [CC BY 4.0](LICENSE) — attribution required
+
+A 13-role orchestration harness that turns raw footage plus a creative
+brief into a complete Instagram delivery package
+(Reels / Feed / Story): final video, cover, caption, hashtags,
+metadata, and a pipeline report — validated by a QC gate with veto
+power.
+
+[نسخه فارسی](README.fa.md)
+
+## Why a harness?
+
+A single prompt produces a single guess. This skill splits video
+production into thirteen accountable roles — brief parsing, media
+analysis, transcription, benchmark research, a Viral Scout that
+finds and ranks genuinely viral videos in the same niche and
+language by observed views, shares, saves, comments, growth
+velocity, and format repetition, storyboard, art
+direction, captioning, assembly, audio/subtitles, visual polish, QC,
+and packaging — each with a structured input/output contract. Creative
+decisions trace back to the brief, the benchmark report, or the Art
+Director's style system, and nothing ships without passing QC.
+
+## Token-aware by design
+
+The thirteen roles are a quality contract, not thirteen real agents for
+every reel:
+
+- **Solo mode** — one agent walks the checklist for a simple reel.
+- **Team mode** — a coordinator plus at most three workers.
+- **Full mode** — the complete roster, only when explicitly requested
+  or clearly justified.
+
+## Highlights
+
+- Hook inside the first three seconds, enforced by the storyboard
+  contract.
+- A dedicated **Viral Scout** role: it searches recent viral videos
+  in the same niche and language, ranks them only by metrics it
+  actually observed (with source URL and check date), and extracts
+  hook, structure, pacing, and format patterns for original reuse —
+  never copying another creator's assets or text.
+- One binding `style_system` (palette, typography, safe zones, motion
+  language) with an Art Director veto.
+- QC veto with at most two retries per check, then human escalation
+  with a diff report.
+- First-class right-to-left support (Persian, Arabic, Hebrew, Urdu):
+  correct shaping and reading order, visual frame inspection, and RTL
+  text composited locally instead of trusting a video model to render
+  it.
+- Hash-bound human approval: storyboard, style and caption are shown
+  first; rendering stays blocked until a clear yes, and any plan change
+  invalidates the approval. The script never publishes.
+- Patterns, never assets: benchmarks inform structure; nobody's video,
+  music, logo, or text is copied.
+
+## Requirements
+
+- Python 3.9+
+- ffmpeg built with `libass` and `libx264` (check: `ffmpeg -filters | grep -w ass`)
+- `pip install faster-whisper` for transcription
+- The chosen font installed (for Persian: Vazirmatn)
+
+## Quick start
+
+1. Copy the whole skill folder (`SKILL.md`, `references/`, `scripts/`)
+   into your skills directory, e.g. `skills/instagram-video-production-harness/`.
+2. Give a brief plus raw footage — see
+   [`examples/example-invocation.md`](examples/example-invocation.md).
+3. Creative roles write one JSON file each in the run directory;
+   `scripts/ivph.py` does all technical work deterministically
+   (`analyze`, `transcribe`, `check`, `approve`, `render`, `qc`, `package`).
+4. Rendering is blocked until the user approves the plan; the approval
+   is bound to a hash of brief + storyboard + art, so any later change
+   needs a new approval. The script never publishes to Instagram.
+
+## Repository layout
+
+```
+SKILL.md                          orchestrator instructions and pipeline
+references/agents.md              role prompts and JSON contracts
+scripts/ivph.py                   deterministic technical tools (ffmpeg)
+README.md                         this file (English)
+README.fa.md                      Persian documentation
+LICENSE                           CC BY 4.0 with attribution terms
+examples/example-invocation.md    worked example brief and first response
+docs/poster.svg                   project poster
+```
+
+## Attribution
+
+Created by **Houtan Marzi**. If you use or adapt this skill, keep the
+author credit and license notice, per CC BY 4.0:
+
+> Instagram Video Production Harness by Houtan Marzi, licensed under
+> CC BY 4.0.
