@@ -31,7 +31,7 @@ Raw video: /footage/coffee_raw.mp4
       "platform_format": "reel"
     }
   },
-  "dispatch": ["BriefParser", "MediaAnalyzer", "Transcript", "Research", "ViralScout"],
+  "dispatch": ["BriefParser", "MediaAnalyzer", "Transcript", "Research", "ViralScout", "IdentityGuardian"],
   "next": "awaiting STEP 1 results"
 }
 ```
@@ -39,6 +39,8 @@ Raw video: /footage/coffee_raw.mp4
 The pipeline then runs `scripts/ivph.py analyze` and `transcribe`,
 builds storyboard and art direction as JSON files, validates the plan
 with `check`, and stops to show storyboard, style and caption. Only
-after a clear yes does `approve` unlock `render`; then `qc`, a visual
-review of the contact sheet, and `package` produce the bundle. The
+after a clear yes does `approve` unlock `render`; the Identity Guardian
+compares every generated frame with the locked identity reference and
+vetoes face drift before `qc`, then a visual review of the contact
+sheet and `package` produce the bundle. The
 script never publishes to Instagram.

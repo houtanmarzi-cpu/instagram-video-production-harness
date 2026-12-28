@@ -84,8 +84,29 @@ first line, max 2200 chars, 8-15 hashtags.
 {"caption":"","hashtags":["#"],"cover_text":"","alt_text":"","publish_time_suggestion":""}
 ```
 
+## 14. Identity Guardian -> identity.json
+Input: locked identity reference (face, hair, eyes, moles/freckles, apparent
+age, build, reference outfit), every generated image/clip, sampled frames.
+Mission: the character must remain the same person in every frame. Compare
+each generated frame and clip against the locked reference; check face shape,
+eyes, nose, lips, hair color/style/length, moles and freckles, apparent age,
+build, and outfit continuity. Score similarity 0-100 and list concrete drift
+issues per frame. Veto power: pass=false automatically if the face changed,
+became a different person, or a defining mark disappeared/moved. On veto,
+return to the generation step with the reference re-attached and the drift
+named in the prompt; max 2 fix attempts, then escalate to the human. Never
+beautify, de-age, slim, or change ethnicity/gender of a real person's face;
+preserve exact identity and realistic skin texture. Run after every image or
+video generation and once more before final QC.
+```json
+{"pass":false,"similarity":0,"reference":"identity_ref.png",
+ "frames_checked":[0.0,2.0,4.0],
+ "issues":[{"frame":2.0,"detail":"hair color changed","severity":"veto"}],
+ "return_to":"generation","attempt":1,"not_checked":[]}
+```
+
 ## 13. Reviewer -> review.json
-Input: brief, art, contact_final.jpg, cover.jpg (open full frames if needed).
+Input: brief, art, identity.json, contact_final.jpg, cover.jpg (open full frames if needed). Identity Guardian must have passed before this review.
 Use a fresh agent if possible. Check: text readable and not covering faces or
 products, crop keeps the subject, must_include visible, must_avoid absent, style applied.
 Frames cannot judge sound or motion: list that under `not_checked`.

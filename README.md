@@ -2,7 +2,7 @@
 
 **Author:** Houtan Marzi · **License:** [CC BY 4.0](LICENSE) — attribution required
 
-A 13-role orchestration harness that turns raw footage plus a creative
+A 14-role orchestration harness that turns raw footage plus a creative
 brief into a complete Instagram delivery package
 (Reels / Feed / Story): final video, cover, caption, hashtags,
 metadata, and a pipeline report — validated by a QC gate with veto
@@ -13,19 +13,20 @@ power.
 ## Why a harness?
 
 A single prompt produces a single guess. This skill splits video
-production into thirteen accountable roles — brief parsing, media
+production into fourteen accountable roles — brief parsing, media
 analysis, transcription, benchmark research, a Viral Scout that
 finds and ranks genuinely viral videos in the same niche and
 language by observed views, shares, saves, comments, growth
 velocity, and format repetition, storyboard, art
-direction, captioning, assembly, audio/subtitles, visual polish, QC,
-and packaging — each with a structured input/output contract. Creative
+direction, captioning, assembly, audio/subtitles, visual polish, an
+Identity Guardian that vetoes any frame where the character's face
+drifts or becomes a different person, QC, and packaging — each with a structured input/output contract. Creative
 decisions trace back to the brief, the benchmark report, or the Art
 Director's style system, and nothing ships without passing QC.
 
 ## Token-aware by design
 
-The thirteen roles are a quality contract, not thirteen real agents for
+The fourteen roles are a quality contract, not fourteen real agents for
 every reel:
 
 - **Solo mode** — one agent walks the checklist for a simple reel.
@@ -42,6 +43,12 @@ every reel:
   actually observed (with source URL and check date), and extracts
   hook, structure, pacing, and format patterns for original reuse —
   never copying another creator's assets or text.
+- An **Identity Guardian** role with veto power: a locked identity
+  reference (face, hair, eyes, moles/freckles, apparent age, build,
+  reference outfit) is compared against every generated frame and clip,
+  with a similarity score and concrete drift issues. A changed face is
+  rejected automatically; max two regeneration attempts, then human
+  escalation.
 - One binding `style_system` (palette, typography, safe zones, motion
   language) with an Art Director veto.
 - QC veto with at most two retries per check, then human escalation

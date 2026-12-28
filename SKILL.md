@@ -33,8 +33,9 @@ and the chosen font installed (for Persian: Vazirmatn). Run `ffmpeg -filters | g
 | 10 | script | `python $S approve $R` (only after that yes) | approval.json |
 | 11 | script | `python $S render $R [--music f] [--logo f] [--denoise]` | final.mp4, cover.jpg |
 | 12 | script | `python $S qc $R` | qc.json, contact_final.jpg |
-| 13 | Reviewer | look at the images; judge brief and style | review.json |
-| 14 | script | `python $S package $R` | bundle/ |
+| 13 | **Identity Guardian** | compare every generated frame/clip with the locked identity reference; veto on face drift | identity.json |
+| 14 | Reviewer | look at the images; judge brief and style | review.json |
+| 15 | script | `python $S package $R` | bundle/ |
 
 Steps 2-3 can run in parallel with step 1.
 
@@ -45,6 +46,7 @@ Steps 2-3 can run in parallel with step 1.
 - Fix a failed check at its `return_to` step, max 2 times, then report to the user.
 - Priority `speed`: skip steps 4 and 4V. Research or Viral Scout unavailable: continue without it and say so; never invent viral metrics.
 - Viral Scout extracts patterns only: hook, structure, pacing, format. Never copy another creator's video, audio, text, or assets.
+- **Identity Guardian (role 14) has veto power.** When a named character or presenter appears, lock an identity reference before generation: face, hair, eyes, moles/freckles, apparent age, build, and reference outfit. Run the guardian after every generated image or video clip and again before final QC, comparing sampled frames against the locked reference. If the face changed or became a different person, reject automatically and regenerate with the reference re-attached; max 2 fix attempts, then escalate to the human. Never ship a drifted face, and never beautify, de-age, or change ethnicity/gender of a real person's face.
 - Music and logo come from the user. Never download copyrighted music.
 - Finish by giving the video, cover, caption and hashtags, QC table, sources, and
   one paragraph on the creative choices.
