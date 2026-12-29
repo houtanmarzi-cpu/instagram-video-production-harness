@@ -38,12 +38,16 @@ Raw video: /footage/coffee_raw.mp4
 
 The pipeline then runs `scripts/ivph.py analyze` and `transcribe`,
 the Creative Director locks the one-sentence vision and reference board,
-builds storyboard and art direction as JSON files (every art choice with
-a one-line reason, text inside the monitor only, no ping-pong motion), validates the plan
-with `check`, and stops to show storyboard, style and caption. Only
-after a clear yes does `approve` unlock `render`; the Identity Guardian
-compares every generated frame with the locked identity reference and
-vetoes face drift before `qc`, then the Creative Director's taste gate
-and a visual review of the contact sheet pass before `package` produces
-the bundle. The
-script never publishes to Instagram.
+builds storyboard and art direction as JSON files (narrative spine, three
+scored hook candidates with weak openers killed, a claim register where
+every factual claim carries evidence or stays pending, every art choice
+with a one-line reason, text inside the monitor only, no ping-pong
+motion), each role ending with a structured handoff block for the next.
+Pre-render QA judges the immutable plan bundle (native stills, ~360px
+legibility, contact sheet, transition slices), `check` validates it, and
+the pipeline stops to show storyboard, style and caption. Only after a
+clear yes does `approve` unlock `render`; post-render `qc` decodes the
+finished file and verifies loudness, duration and hashes, the Identity
+Guardian vetoes face drift, and the Creative Director's taste gate plus
+retention review (weakest shot named) pass before `package` produces the
+bundle. The script never publishes to Instagram.

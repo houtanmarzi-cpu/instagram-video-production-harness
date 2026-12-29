@@ -72,6 +72,22 @@ every reel:
   invalidates the approval. The script never publishes.
 - Patterns, never assets: benchmarks inform structure; nobody's video,
   music, logo, or text is copied.
+- **Claim register:** every factual or performance claim is registered
+  with evidence before rendering; unsupported claims are cut or stay
+  pending. Viral never becomes false.
+- **Hook scoring:** three hook candidates scored on specificity,
+  front-loading, address and stakes; greeting/preamble openers are
+  killed outright. Scoring removes weak hooks, it does not pick winners.
+- **Structured handoffs:** every role ends with a handoff block
+  (summary, decisions, open risks, next inputs) passed to the next role.
+- **Two-phase QA:** pre-render QA on one immutable bundle (native
+  stills, ~360px legibility check, contact sheet, transition slices),
+  post-render decode/loudness/hash verification, hash-bound report
+  invalidation.
+- **Retention review:** weakest shot named; first frame, pacing,
+  legibility, continuity and mobile readability judged before packaging.
+- Caption checked at the fold: hook inside the first ~125 visible
+  characters, one call to action, current hashtag cap.
 
 ## Requirements
 
