@@ -2,7 +2,7 @@
 
 **Author:** Houtan Marzi · **License:** [CC BY 4.0](LICENSE) — attribution required
 
-A 14-role orchestration harness that turns raw footage plus a creative
+A 15-role orchestration harness that turns raw footage plus a creative
 brief into a complete Instagram delivery package
 (Reels / Feed / Story): final video, cover, caption, hashtags,
 metadata, and a pipeline report — validated by a QC gate with veto
@@ -13,20 +13,21 @@ power.
 ## Why a harness?
 
 A single prompt produces a single guess. This skill splits video
-production into fourteen accountable roles — brief parsing, media
+production into fifteen accountable roles — brief parsing, media
 analysis, transcription, benchmark research, a Viral Scout that
 finds and ranks genuinely viral videos in the same niche and
 language by observed views, shares, saves, comments, growth
 velocity, and format repetition, storyboard, art
 direction, captioning, assembly, audio/subtitles, visual polish, an
 Identity Guardian that vetoes any frame where the character's face
-drifts or becomes a different person, QC, and packaging — each with a structured input/output contract. Creative
+drifts or becomes a different person, a Creative Director who locks
+the film's one-sentence vision and holds a taste veto, QC, and packaging — each with a structured input/output contract. Creative
 decisions trace back to the brief, the benchmark report, or the Art
 Director's style system, and nothing ships without passing QC.
 
 ## Token-aware by design
 
-The fourteen roles are a quality contract, not fourteen real agents for
+The fifteen roles are a quality contract, not fifteen real agents for
 every reel:
 
 - **Solo mode** — one agent walks the checklist for a simple reel.
@@ -49,6 +50,15 @@ every reel:
   with a similarity score and concrete drift issues. A changed face is
   rejected automatically; max two regeneration attempts, then human
   escalation.
+- A **Creative Director** role (role 15) with a taste veto separate from
+  technical QC and the Identity Guardian: the film's vision is locked in
+  one sentence before production, a 3-5 frame reference board from strong
+  same-style films anchors composition, on-screen text lives only inside
+  the monitor/board being explained (never floating over the frame),
+  ping-pong looping is forbidden in favour of natural continuous motion
+  or clean cuts, every Art Director choice needs a one-line reason, and a
+  pre-delivery taste checklist (screenshot test, contrast, hierarchy,
+  clutter, placement) can veto the film.
 - One binding `style_system` (palette, typography, safe zones, motion
   language) with an Art Director veto.
 - QC veto with at most two retries per check, then human escalation

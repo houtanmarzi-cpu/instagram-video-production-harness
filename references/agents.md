@@ -47,6 +47,38 @@ Storyboard and Caption roles should reuse in original form.
  "limitations":"","sources":[]}
 ```
 
+## 15. Creative Director -> director.json (before storyboard) and taste.json (taste gate)
+Input: brief.json, research, viral. Mission: own the film's overall look.
+Before production, lock the vision in ONE sentence: the exact feeling and
+picture this film must have. Every scene must serve that sentence; a scene
+that does not is cut or rewritten. Build a visual reference board of 3-5
+frames from strong films in the same style (record source URLs; patterns
+only, never copy assets) and judge composition, light and spacing against
+the board, not by guesswork. Binding composition rules: on-screen text
+lives only inside the monitor/board the presenter explains, never floating
+over the whole frame; presenter-to-monitor ratio stays fixed; negative
+space and safe margins are defined. Motion must be natural: ping-pong /
+forward-backward looping of a clip is forbidden; continuous motion or clean
+cuts only. Every Art Director choice must carry a one-line reason; an
+unjustified choice is rejected. Taste gate before packaging: check sampled
+frames against the checklist — screenshot test (would you post this frame?),
+contrast, text hierarchy, clutter, presenter placement, monitor containment,
+natural motion. Veto power separate from technical QC and the Identity
+Guardian: any "no" sets pass=false and returns the film to the Art Director,
+max 2 attempts, then escalate to the human.
+```json
+{"vision_one_sentence":"","reference_board":[{"url":"","what_to_match":""}],
+ "composition_rules":{"text_inside_monitor_only":true,"presenter_monitor_ratio":"",
+  "negative_space":"","safe_margins_px":{"top":250,"bottom":350,"sides":60}},
+ "motion_rule":"continuous or clean cuts; ping-pong forbidden"}
+```
+```json
+{"pass":false,"checklist":{"screenshot_test":false,"contrast":false,
+  "text_hierarchy":false,"clutter":false,"presenter_placement":false,
+  "monitor_containment":false,"natural_motion":false},
+ "issues":[{"frame":0.0,"detail":"","return_to":"art_director"}],"attempt":1}
+```
+
 ## 5. Storyboard -> storyboard.json
 Input: brief, analysis, transcript, research, viral, contact_source.jpg.
 - Look at the frames before choosing shots (extract more with ffmpeg if unsure).
@@ -62,7 +94,7 @@ Input: brief, analysis, transcript, research, viral, contact_source.jpg.
 ```
 
 ## 6. Art Director -> art.json
-Input: brief, storyboard, research, viral, contact_source.jpg. Set `veto:true` with
+Input: brief, director.json (locked vision + reference board), storyboard, research, viral, contact_source.jpg. Every choice in art.json carries a one-line `reason`; a choice with no reason is rejected by the Creative Director. Text lives only inside the monitor/board, never floating over the frame; presenter-to-monitor ratio and safe margins follow director.json. Set `veto:true` with
 `rejected_shots` if a shot breaks the brief or looks unusable.
 Safe zones (px) minimum: reel 250/350/60. contrast and saturation: 1.0 = unchanged.
 temperature: -0.3..0.3. Keep skin natural.
