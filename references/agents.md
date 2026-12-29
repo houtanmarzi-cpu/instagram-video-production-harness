@@ -135,7 +135,7 @@ return to the generation step with the reference re-attached and the drift
 named in the prompt; max 2 fix attempts, then escalate to the human. Never
 beautify, de-age, slim, or change ethnicity/gender of a real person's face;
 preserve exact identity and realistic skin texture. Run after every image or
-video generation and once more before final QC.
+video generation and once more before final QC. Lesson from reel-11 (2026-12-29, user-caught): also veto sudden presenter body-size/scale changes between clips and noise/artifact patches in frame corners, not only face drift; check presenter height/scale against the monitor and frame edges at every cut and inspect all four corners of sampled frames.
 ```json
 {"pass":false,"similarity":0,"reference":"identity_ref.png",
  "frames_checked":[0.0,2.0,4.0],

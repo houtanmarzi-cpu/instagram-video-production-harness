@@ -19,7 +19,7 @@ finds and ranks genuinely viral videos in the same niche and
 language by observed views, shares, saves, comments, growth
 velocity, and format repetition, storyboard, art
 direction, captioning, assembly, audio/subtitles, visual polish, an
-Identity Guardian that vetoes any frame where the character's face
+Identity Guardian that vetoes any frame where the character's face drifts, the presenter's body size/scale jumps between clips, or noise/artifacts appear in a frame corner
 drifts or becomes a different person, a Creative Director who locks
 the film's one-sentence vision and holds a taste veto, QC, and packaging — each with a structured input/output contract. Creative
 decisions trace back to the brief, the benchmark report, or the Art
